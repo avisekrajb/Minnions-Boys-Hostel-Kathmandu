@@ -1,0 +1,232 @@
+# ====================
+# NODE MODULES
+# ====================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+.pnpm-debug.log*
+
+# ====================
+# ENVIRONMENT FILES
+# ====================
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+.env.example
+
+# ====================
+# BUILD OUTPUTS
+# ====================
+dist/
+build/
+out/
+.next/
+.nuxt/
+coverage/
+
+# Backend build
+backend/dist/
+backend/build/
+
+# Frontend build
+frontend/build/
+frontend/dist/
+
+# ====================
+# IDE & EDITOR FILES
+# ====================
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+Desktop.ini
+*.iml
+.project
+.classpath
+.settings/
+
+# ====================
+# LOGS
+# ====================
+logs/
+*.log
+access.log
+error.log
+combined.log
+pm2-*.log
+
+# ====================
+# TEMP FILES
+# ====================
+tmp/
+temp/
+*.tmp
+*.temp
+.cache/
+
+# ====================
+# DATABASE
+# ====================
+*.db
+*.sqlite
+*.sqlite3
+*.sql
+*.dump
+*.backup
+*.bak
+mongo-data/
+
+# ====================
+# UPLOADS
+# ====================
+uploads/
+public/uploads/
+backend/uploads/
+frontend/public/uploads/
+*.jpeg
+*.jpg
+*.png
+*.webp
+*.gif
+
+# ====================
+# SSL CERTIFICATES
+# ====================
+*.pem
+*.key
+*.crt
+*.cert
+*.p12
+*.pfx
+ssl/
+
+# ====================
+# DOCKER
+# ====================
+docker-compose.override.yml
+docker-compose.*.yml
+Dockerfile.*
+.dockerignore
+
+# ====================
+# DEPENDENCY LOCK FILES
+# ====================
+package-lock.json
+yarn.lock
+pnpm-lock.yaml
+
+# ====================
+# TESTING
+# ====================
+coverage/
+.nyc_output/
+test-results/
+jest-results.json
+jest.config.js
+
+# ====================
+# PM2
+# ====================
+pm2-*.json
+.pm2/
+
+# ====================
+# OS FILES
+# ====================
+.DS_Store
+Thumbs.db
+desktop.ini
+*.exe
+*.dll
+*.so
+*.dylib
+
+# ====================
+# MISC
+# ====================
+*.tgz
+*.tar.gz
+*.zip
+*.rar
+*.7z
+*.gz
+.env.backup
+*.swp
+.sass-cache/
+.less-cache/
+.stylus-cache/
+.history/
+.svelte-kit/
+.vercel/
+.netlify/
+.hugo_build.lock
+
+# ====================
+# TypeScript
+# ====================
+*.tsbuildinfo
+*.d.ts.map
+
+# ====================
+# Backend Specific
+# ====================
+backend/.env.local
+backend/.env.production
+backend/.env.test
+backend/.vscode/
+backend/coverage/
+backend/dist/
+backend/build/
+backend/.nyc_output/
+backend/uploads/
+backend/logs/
+backend/npm-debug.log*
+backend/yarn-error.log*
+backend/node_modules/
+backend/package-lock.json
+backend/yarn.lock
+
+# ====================
+# Frontend Specific
+# ====================
+frontend/.env.local
+frontend/.env.production
+frontend/.env.test
+frontend/.vscode/
+frontend/coverage/
+frontend/build/
+frontend/dist/
+frontend/.nyc_output/
+frontend/logs/
+frontend/npm-debug.log*
+frontend/yarn-error.log*
+frontend/node_modules/
+frontend/package-lock.json
+frontend/yarn.lock
+frontend/.eslintcache
+frontend/.DS_Store
+frontend/*.log
+frontend/service-worker.js
+frontend/precache-manifest.*.js
+
+# ====================
+# Production Security
+# ====================
+*.pem
+*.key
+*.crt
+*.cert
+*.p12
+*.pfx
+secrets/
+credentials/
+private/
+*.secret
+*.secure
+*.keychain

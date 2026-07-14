@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Create Icon</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            min-height: 100vh;
+            margin: 0;
+            background: #f0f0f0;
+        }
+        .container {
+            background: white;
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        canvas {
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            margin: 20px 0;
+            max-width: 100%;
+        }
+        button {
+            background: #3B82F6;
+            color: white;
+            border: none;
+            padding: 12px 30px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background: #2563EB;
+        }
+        .info {
+            color: #666;
+            font-size: 14px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏠 Minion Boys Hostel</h1>
+        <p>Click the button below to download the 512x512 icon</p>
+        <canvas id="canvas" width="512" height="512"></canvas>
+        <br>
+        <button onclick="downloadIcon()">📥 Download 512x512 Icon</button>
+        <p class="info">Save this file as <strong>logo512.png</strong> in the <strong>public</strong> folder</p>
+    </div>
+
+    <script>
+        const canvas = document.getElementById('canvas');
+        const ctx = canvas.getContext('2d');
+
+        function drawIcon() {
+            // Clear canvas
+            ctx.clearRect(0, 0, 512, 512);
+
+            // Background gradient
+            const gradient = ctx.createLinearGradient(0, 0, 512, 512);
+            gradient.addColorStop(0, '#3B82F6');
+            gradient.addColorStop(0.3, '#38BDF8');
+            gradient.addColorStop(0.6, '#EC4899');
+            gradient.addColorStop(1, '#3B82F6');
+            ctx.fillStyle = gradient;
+            ctx.fillRect(0, 0, 512, 512);
+
+            // Rounded rectangle background
+            const radius = 80;
+            ctx.beginPath();
+            ctx.moveTo(radius, 0);
+            ctx.lineTo(512 - radius, 0);
+            ctx.quadraticCurveTo(512, 0, 512, radius);
+            ctx.lineTo(512, 512 - radius);
+            ctx.quadraticCurveTo(512, 512, 512 - radius, 512);
+            ctx.lineTo(radius, 512);
+            ctx.quadraticCurveTo(0, 512, 0, 512 - radius);
+            ctx.lineTo(0, radius);
+            ctx.quadraticCurveTo(0, 0, radius, 0);
+            ctx.closePath();
+            ctx.fill();
+
+            // White circle background
+            ctx.beginPath();
+            ctx.arc(256, 220, 130, 0, 2 * Math.PI);
+            ctx.fillStyle = 'rgba(255,255,255,0.95)';
+            ctx.shadowColor = 'rgba(0,0,0,0.1)';
+            ctx.shadowBlur = 20;
+            ctx.fill();
+            ctx.shadowBlur = 0;
+
+            // Draw building icon
+            ctx.fillStyle = '#3B82F6';
+            ctx.font = '100px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('🏠', 256, 220);
+
+            // Minion text
+            ctx.fillStyle = '#1E40AF';
+            ctx.font = 'bold 48px Arial';
+            ctx.textAlign = 'center';
+            ctx.textBaseline = 'middle';
+            ctx.fillText('MINION', 256, 360);
+
+            // Boys text
+            ctx.fillStyle = '#EC4899';
+            ctx.font = 'bold 42px Arial';
+            ctx.fillText('BOYS', 256, 415);
+
+            // Small subtitle
+            ctx.fillStyle = 'rgba(255,255,255,0.8)';
+            ctx.font = '18px Arial';
+            ctx.fillText('HOSTEL', 256, 470);
+        }
+
+        function downloadIcon() {
+            drawIcon();
+            const link = document.createElement('a');
+            link.download = 'logo512.png';
+            link.href = canvas.toDataURL('image/png');
+            link.click();
+        }
+
+        // Draw initial icon
+        drawIcon();
+    </script>
+</body>
+</html>
